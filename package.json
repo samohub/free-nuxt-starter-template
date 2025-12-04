@@ -1,0 +1,51 @@
+{
+  "name": "nuxt-app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "db:fresh": "pnpm tsx lib/database/reset.ts && pnpm db:migrate",
+    "db:reset": "pnpm tsx lib/database/reset.ts",
+    "db:seed": "pnpm tsx lib/database/seed.ts",
+    "db:restart": "pnpm db:reset && pnpm db:migrate && pnpm db:seed"
+  },
+  "dependencies": {
+    "@nuxt/hints": "^1.0.0-alpha.1",
+    "@nuxt/scripts": "^0.12.2",
+    "@nuxt/ui": "4.2.1",
+    "better-auth": "^1.4.6-beta.2",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.7",
+    "drizzle-seed": "^0.3.1",
+    "drizzle-zod": "^0.8.3",
+    "elkjs": "^0.11.0",
+    "nanoid": "^5.1.6",
+    "nuxi": "^3.30.0",
+    "nuxt": "^4.2.1",
+    "postgres": "^3.4.7",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.25",
+    "vue-router": "^4.6.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/dagre": "^0.7.53",
+    "@types/node": "^24.10.1",
+    "@types/papaparse": "^5.5.1",
+    "drizzle-kit": "^0.31.7",
+    "tsx": "^4.21.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@nuxt/cli": "https://pkg.pr.new/@nuxt/cli@6d1fedf"
+    }
+  }
+}
